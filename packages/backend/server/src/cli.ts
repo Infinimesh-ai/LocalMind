@@ -24,6 +24,7 @@ async function withCliApp(
 ) {
   const app = await NestFactory.createApplicationContext(CliAppModule, {
     logger,
+    abortOnError: false,
   });
 
   try {
