@@ -141,6 +141,7 @@ export class EmbedYoutubeBlockComponent extends EmbedBlockComponent<
                       id="ytplayer"
                       type="text/html"
                       src=${`https://www.youtube.com/embed/${videoId}`}
+                      referrerpolicy="strict-origin-when-cross-origin"
                       frameborder="0"
                       allow="fullscreen; autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
                       sandbox="allow-scripts allow-same-origin allow-presentation"
