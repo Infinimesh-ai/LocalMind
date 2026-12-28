@@ -51,6 +51,8 @@ vi.mock('@affine/component', () => ({
   notify: { error: notifyError },
   templateToString: (value: string) => value,
   useConfirmModal: () => ({ openConfirmModal }),
+  // LocalMind previews hydrate each blob; keep the preview inert in tests.
+  useDisposable: () => ({ data: null, loading: false, error: null }),
 }));
 
 vi.mock('@affine/component/setting-components', () => ({
@@ -144,6 +146,7 @@ vi.mock('@toeverything/infra', async importOriginal => {
     deleteBlob,
     revalidate,
     getUnusedBlobs,
+    hydrateBlob: vi.fn(async () => null),
   };
 
   return {
