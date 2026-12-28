@@ -1,0 +1,19 @@
+# InfiniCenter 平台接入。
+# Codex 只在项目被信任后读取这个文件；钩子还要在 /hooks 里确认一次。
+# 令牌不在这里：~/.config/infinicenter/tokens/LocalMind
+
+[mcp_servers.infinicenter]
+command = "sh"
+args = ["-c", "exec \"$HOME/.config/infinicenter/center\" mcp LocalMind"]
+
+[[hooks.SessionStart]]
+[[hooks.SessionStart.hooks]]
+type = "command"
+command = "\"$HOME/.config/infinicenter/center\" todo LocalMind"
+timeout = 15
+
+[[hooks.UserPromptSubmit]]
+[[hooks.UserPromptSubmit.hooks]]
+type = "command"
+command = "\"$HOME/.config/infinicenter/center\" news LocalMind"
+timeout = 15
