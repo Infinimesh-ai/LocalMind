@@ -111,7 +111,7 @@ test('CLI exits with code 0 when command succeeds in script flavor', async t => 
 
   t.false(result.timedOut, 'CLI process should exit promptly without hanging');
   t.is(result.code, 0);
-  t.regex(result.stdout, /AFFiNE server CLI/);
+  t.regex(result.stdout, /LocalMind server CLI/);
 });
 
 test('CLI exits with code 1 without hanging when bootstrap fails on unreachable DATABASE_URL', async t => {
@@ -120,7 +120,7 @@ test('CLI exits with code 1 without hanging when bootstrap fails on unreachable 
   const tempHome = createTempSelfHostHome(unreachableDbUrl);
 
   try {
-    const result = await runCliProcess(['admit-legacy-context-blobs'], {
+    const result = await runCliProcess(['run'], {
       HOME: tempHome.homeDir,
       DATABASE_URL: unreachableDbUrl,
       REDIS_SERVER_HOST: '127.0.0.1',

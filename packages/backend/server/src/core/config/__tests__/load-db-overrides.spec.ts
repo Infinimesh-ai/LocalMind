@@ -3,17 +3,14 @@ import ava from 'ava';
 import Sinon from 'sinon';
 
 import type { ConfigFactory, EventBus } from '../../../base';
-import type { SocketIoRedis } from '../../../base/redis';
 import { type Env, Flavor } from '../../../env';
 import type { Models } from '../../../models';
-import type { ServerConfigHandle } from '../../../native';
-import type { BackendRuntimeProvider } from '../../backend-runtime';
 import { ServerService } from '../service';
 
 const test = ava.serial;
 
 function createServerService(loadStub: Sinon.SinonStub) {
-  const replaceDbOverrides = Sinon.stub();
+  const override = Sinon.stub();
   const config = {
     flags: {
       allowGuestDemoWorkspace: false,
@@ -22,7 +19,7 @@ function createServerService(loadStub: Sinon.SinonStub) {
   const configFactory = {
     config,
     clone: Sinon.stub().returns(config),
-    replaceDbOverrides,
+    override,
   } as unknown as ConfigFactory;
   const models = {
     appConfig: {
@@ -33,25 +30,10 @@ function createServerService(loadStub: Sinon.SinonStub) {
     emitAsync: Sinon.stub().resolves(),
     emit: Sinon.stub(),
   } as unknown as EventBus;
-  const socketRedis = {
-    off: Sinon.stub(),
-    on: Sinon.stub(),
-  } as unknown as SocketIoRedis;
-  const runtime = {} as unknown as BackendRuntimeProvider;
-  const serverConfig = {
-    nativeSecretAppConfigKeys: () => [],
-  } as unknown as ServerConfigHandle;
 
-  const service = new ServerService(
-    models,
-    configFactory,
-    event,
-    socketRedis,
-    runtime,
-    serverConfig
-  );
+  const service = new ServerService(models, configFactory, event);
 
-  return { service, replaceDbOverrides };
+  return { service, replaceDbOverrides: override };
 }
 
 function createPrismaError(code: string, message: string) {
