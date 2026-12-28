@@ -51,7 +51,8 @@ tsconfig.tsbuildinfo
 .context
 /*.md
 !/AGENTS.md
-.codex
+.codex/*
+!.codex/config.toml
 .cursor
 
 # System Files

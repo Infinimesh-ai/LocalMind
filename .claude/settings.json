@@ -1,0 +1,27 @@
+{
+  "enabledMcpjsonServers": ["infinicenter"],
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 15,
+            "command": "\"$HOME/.config/infinicenter/center\" todo LocalMind"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 15,
+            "command": "\"$HOME/.config/infinicenter/center\" news LocalMind"
+          }
+        ]
+      }
+    ]
+  }
+}
