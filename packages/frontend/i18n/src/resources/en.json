@@ -535,7 +535,7 @@
   "com.affine.appearanceSettings.menubar.windowBehavior.closeToTray.description": "Close LocalMind to the system tray.",
   "com.affine.appearanceSettings.menubar.windowBehavior.startMinimized.toggle": "Start minimized",
   "com.affine.appearanceSettings.menubar.windowBehavior.startMinimized.description": "Start LocalMind minimized to the system tray.",
-    "com.affine.tray.open-journal": "Open Journal",
+  "com.affine.tray.open-journal": "Open Journal",
   "com.affine.tray.new-page": "New Page",
   "com.affine.tray.new-edgeless": "New Edgeless",
   "com.affine.tray.meetings-disabled": "Meetings are disabled",

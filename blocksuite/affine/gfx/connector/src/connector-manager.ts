@@ -210,10 +210,9 @@ export function getConnectorSnapOrigin(
     return [point[0], point[1]];
   }
   return {
-    anchors: getAnchors(element).map((anchor): IVec => [
-      anchor.point[0],
-      anchor.point[1],
-    ]),
+    anchors: getAnchors(element).map(
+      (anchor): IVec => [anchor.point[0], anchor.point[1]]
+    ),
   };
 }
 

@@ -535,7 +535,7 @@
   "com.affine.appearanceSettings.menubar.windowBehavior.closeToTray.description": "关闭LocalMind时最小化到系统托盘。",
   "com.affine.appearanceSettings.menubar.windowBehavior.startMinimized.toggle": "启动时最小化",
   "com.affine.appearanceSettings.menubar.windowBehavior.startMinimized.description": "启动LocalMind时最小化到系统托盘。",
-    "com.affine.tray.open-journal": "打开日记",
+  "com.affine.tray.open-journal": "打开日记",
   "com.affine.tray.new-page": "新建文档",
   "com.affine.tray.new-edgeless": "新建无界页面",
   "com.affine.tray.meetings-disabled": "会议已禁用",
