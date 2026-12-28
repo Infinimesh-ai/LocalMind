@@ -2273,7 +2273,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.tray.meetings-settings"](): string;
     /**
-      * `Open AFFiNE`
+      * `Open LocalMind`
       */
     ["com.affine.tray.open-affine"](): string;
     /**
@@ -2287,7 +2287,7 @@ export function useAFFiNEI18N(): {
         readonly appName: string;
     }): string;
     /**
-      * `Quit AFFiNE Completely...`
+      * `Quit LocalMind Completely...`
       */
     ["com.affine.tray.quit"](): string;
     /**
@@ -28071,7 +28071,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.localmind.help.guide.admin.integrations.step1"](): string;
     /**
-      * `To connect an external client to a workspace, create credentials at Workspace settings > Integrations > MCP Server. Explicitly choose delegated AI or direct-resource capabilities and save the token shown only once.`
+      * `Create a credential in Workspace Settings → Integrations → MCP Server. Explicitly choose the document editing preset for native editing; select sharing, member administration and lifecycle tools separately. The credential remains subject to its user’s current permissions. Save the token shown once.`
       */
     ["com.affine.localmind.help.guide.admin.integrations.step2"](): string;
     /**
@@ -28083,7 +28083,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.localmind.help.guide.admin.integrations.result"](): string;
     /**
-      * `Direct-resource tools require the deployment flag LOCALMIND_MCP_RESOURCES_ENABLED, off by default. Enabling it does not expand existing tokens. Direct-resource operations do not run through AI. Do not interchange public MCP tokens, external service keys or one-time connection tickets.`
+      * `Direct resources require LOCALMIND_MCP_RESOURCES_ENABLED; native document writes additionally require LOCALMIND_MCP_DOCUMENT_EDITING_ENABLED. Both are disabled by default. Enabling it or rotating a token does not expand existing grants. Native edits preserve empty paragraphs, formatting, comments and unrelated objects without invoking AI. Preview, apply against the read version, and reread on conflicts. Lossy conversions are rejected. Keep public MCP tokens, integration keys and one-time connection tickets separate.`
       */
     ["com.affine.localmind.help.guide.admin.integrations.note"](): string;
     /**
